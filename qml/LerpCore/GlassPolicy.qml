@@ -48,7 +48,9 @@ QtObject {
 
     readonly property real paneFloor: 0.24
     readonly property color shapeColor: Qt.rgba(128 / 255, 128 / 255, 128 / 255, 61 / 255)
-    readonly property string shapeColorHypr: "rgba(8080803d)"
+    // Alpha 0 selects the compositor's alpha-threshold mask. A fixed key color breaks on
+    // antialiased glyph edges, punching holes in the glass around text.
+    readonly property string shapeColorHypr: "rgba(00000000)"
     function paneColor(dark, tint) {
         if (nativeMaterial)
             return shapeColor
